@@ -28,3 +28,6 @@ return new class extends Migration
         Schema::dropIfExists('obat');
     }
 };
+
+//Ini migration pembuatan tabel `obat`. Strukturnya sederhana: `id` sebagai primary key, `nama_obat` bertipe string wajib diisi, `kemasan` string yang nullable,
+// `harga` bertipe integer, dan `timestamps` untuk kolom created_at dan updated_at."

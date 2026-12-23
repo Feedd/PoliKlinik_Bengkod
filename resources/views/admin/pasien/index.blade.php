@@ -6,13 +6,31 @@
             Data Pasien
         </h2>
 
-        <a href="{{ route('pasien.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
-                  bg-primary hover:bg-primary/90
-                  text-white text-sm font-semibold
-                  rounded-xl transition">
-            <i class="fas fa-plus text-xs"></i>
-            Tambah Pasien
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('admin.export.pasien.excel') }}" class="inline-flex items-center gap-2 px-4 py-2.5
+                      bg-emerald-500 hover:bg-emerald-600
+                      text-white text-sm font-semibold
+                      rounded-xl transition">
+                <i class="fas fa-file-excel text-xs"></i>
+                Export Excel
+            </a>
+
+            <a href="{{ route('admin.export.pasien.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5
+                      bg-red-500 hover:bg-red-600
+                      text-white text-sm font-semibold
+                      rounded-xl transition">
+                <i class="fas fa-file-pdf text-xs"></i>
+                Export PDF
+            </a>
+
+            <a href="{{ route('pasien.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
+                      bg-primary hover:bg-primary/90
+                      text-white text-sm font-semibold
+                      rounded-xl transition">
+                <i class="fas fa-plus text-xs"></i>
+                Tambah Pasien
+            </a>
+        </div>
     </div>
 
     {{-- Card --}}
@@ -61,6 +79,15 @@
 
                             <td class="px-6 py-4 text-right">
                                 <div class="flex justify-end gap-2">
+
+                                    {{-- Password --}}
+                                    <a href="{{ route('admin.pasien.password.edit', $pasien->id) }}" class="inline-flex items-center gap-1 px-4 py-2
+                                              bg-blue-500 hover:bg-blue-600
+                                              text-white text-xs font-semibold
+                                              rounded-lg transition">
+                                        <i class="fas fa-key text-xs"></i>
+                                        Password
+                                    </a>
 
                                     {{-- Edit --}}
                                     <a href="{{ route('pasien.edit', $pasien->id) }}" class="inline-flex items-center gap-1 px-4 py-2

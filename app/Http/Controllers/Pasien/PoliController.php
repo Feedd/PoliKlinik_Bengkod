@@ -8,6 +8,7 @@ use App\Models\JadwalPeriksa;
 use App\Models\Poli;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 class PoliController extends Controller
 {
@@ -30,19 +31,26 @@ class PoliController extends Controller
 
     public function submit(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'id_poli' => 'required|exists:poli,id',
             'id_jadwal' => 'required|exists:jadwal_periksa,id',
-            'keluhan' => 'nullable|string',
-            'id_pasien' => 'required|exists:users,id',
+            'keluhan' => 'required|string',
         ]);
 
-        $jumlahSudahDaftar = DaftarPoli::where('id_jadwal', $request->id_jadwal)->count();
+        $jadwal = JadwalPeriksa::with('dokter')->findOrFail($validated['id_jadwal']);
+
+        if (!$jadwal->dokter || (int) $jadwal->dokter->id_poli !== (int) $validated['id_poli']) {
+            throw ValidationException::withMessages([
+                'id_jadwal' => 'Jadwal yang dipilih tidak sesuai dengan poli.',
+            ]);
+        }
+
+        $jumlahSudahDaftar = DaftarPoli::where('id_jadwal', $jadwal->id)->count();
 
         DaftarPoli::create([
-            'id_pasien' => $request->id_pasien,
-            'id_jadwal' => $request->id_jadwal,
-            'keluhan' => $request->keluhan,
+            'id_pasien' => Auth::id(),
+            'id_jadwal' => $jadwal->id,
+            'keluhan' => $validated['keluhan'],
             'no_antrian' => $jumlahSudahDaftar + 1,
         ]);
 

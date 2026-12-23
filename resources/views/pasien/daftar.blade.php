@@ -31,7 +31,6 @@
 
                     <form action="{{ route('pasien.daftar.submit') }}" method="POST">
                         @csrf
-                        <input type="hidden" name="id_pasien" value="{{ $user->id }}">
 
                         {{-- Nomor RM --}}
                         <div class="mb-4">
@@ -49,10 +48,10 @@
                                 Pilih Poli
                             </label>
 
-                            <select name="id_poli" id="poliSelect" class="w-full border-2 rounded-lg p-2">
+                            <select name="id_poli" id="poliSelect" class="w-full border-2 rounded-lg p-2" required>
                                 <option value="">-- Pilih Poli --</option>
                                 @foreach ($polis as $poli)
-                                <option value="{{ $poli->id }}">
+                                <option value="{{ $poli->id }}" @selected(old('id_poli') == $poli->id)>
                                     {{ $poli->nama_poli }}
                                 </option>
                                 @endforeach
@@ -66,11 +65,11 @@
                                 Pilih Jadwal Periksa
                             </label>
 
-                            <select name="id_jadwal" id="jadwalSelect" class="w-full border-2 rounded-lg p-2">
+                            <select name="id_jadwal" id="jadwalSelect" class="w-full border-2 rounded-lg p-2" required>
                                 <option value="">-- Pilih Jadwal --</option>
 
                                 @foreach ($jadwals as $jadwal)
-                                <option value="{{ $jadwal->id }}" data-poli="{{ $jadwal->dokter->id_poli }}">
+                                <option value="{{ $jadwal->id }}" data-poli="{{ $jadwal->dokter->id_poli }}" @selected(old('id_jadwal') == $jadwal->id)>
                                     {{ $jadwal->hari }}
                                     {{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }}
                                     Dr. {{ $jadwal->dokter->nama ?? '--' }}
@@ -86,7 +85,7 @@
                                 Keluhan
                             </label>
                             <textarea name="keluhan" rows="3" class="w-full border-2 rounded-lg p-2"
-                                placeholder="Tulis keluhan anda..."></textarea>
+                                placeholder="Tulis keluhan anda..." required>{{ old('keluhan') }}</textarea>
                         </div>
 
                         <div class="flex justify-end">

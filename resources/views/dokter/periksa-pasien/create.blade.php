@@ -30,8 +30,9 @@
                         @foreach ($obats as $obat)
                             <option value="{{ $obat->id }}"
                                 data-nama="{{ $obat->nama_obat }}"
-                                data-harga="{{ $obat->harga }}">
-                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }}
+                                data-harga="{{ $obat->harga }}"
+                                @disabled($obat->stok < 1)>
+                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga, 0, ',', '.') }} (Stok: {{ $obat->stok }})
                             </option>
                         @endforeach
                     </select>
@@ -45,8 +46,15 @@
 
                     <ul id="obat-terpilih" class="flex flex-col gap-2 mb-2 min-h-[48px]"></ul>
 
-                    <input type="hidden" name="biaya_periksa" id="biaya_periksa" value="0">
                     <input type="hidden" name="obat_json" id="obat_json">
+
+                    @error('obat_json')
+                    <label class="label pt-1">
+                        <span class="label-text-alt text-red-500">
+                            {{ $message }}
+                        </span>
+                    </label>
+                    @enderror
                 </div>
 
                 {{-- Total Harga --}}
@@ -89,7 +97,6 @@
     <script>
         const selectObat = document.getElementById('select-obat');
         const listObat = document.getElementById('obat-terpilih');
-        const inputBiaya = document.getElementById('biaya_periksa');
         const inputObatJson = document.getElementById('obat_json');
         const totalHargaEl = document.getElementById('total-harga');
 
@@ -128,7 +135,6 @@
                 listObat.appendChild(item);
             });
 
-            inputBiaya.value = total;
             totalHargaEl.textContent = `Rp ${total.toLocaleString()}`;
             inputObatJson.value = JSON.stringify(daftarObat.map(o => o.id));
         }
